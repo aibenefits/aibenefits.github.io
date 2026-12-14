@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data explorer | AI Benefits Index | Stanford Institute for Human-Centered Artificial Intelligence</title>
+    <meta
+      name="description"
+      content="Explore responses from the AI Benefits Index survey of 2,166 adults in the United States. Pick a question, compare groups, filter respondents, or look at the relationship between two answers."
+    />
+    <meta property="og:title" content="Data explorer | AI Benefits Index" />
+    <meta property="og:description" content="Pick a survey question, compare groups, filter respondents, or look at the relationship between two answers. Unweighted responses from 2,166 adults in the United States." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aibenefits.github.io/explorer.html" />
+    <meta property="og:image" content="https://aibenefits.github.io/assets/share-card.jpg?v=23" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="What do Americans gain from frontier AI? Share of chatbot users who report each positive effect: at least one benefit 97%, saved time 79%, saved money 44%." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./style.css?v=63" />
+    <link rel="stylesheet" href="./explorer.css?v=30" />
+    <script src="./analytics.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="brand">
+          <a class="wordmark" href="./index.html">AI Benefits Index</a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <a class="brand-logo" href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/stanford-hai-logo.svg" alt="Stanford Institute for Human-Centered Artificial Intelligence" width="159" height="36" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul role="list">
+            <li><a href="./explorer.html" aria-current="page">Explore the data</a></li>
+            <li><a href="./articles.html">Review related evidence</a></li>
+            <li><a href="./survey.html">Try the survey</a></li>
+            <li>
+              <a class="btn btn-primary btn-small" href="./assets/full-paper.pdf" target="_blank" rel="noopener">
+                Read the paper<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="explorer-head" aria-labelledby="page-title">
+        <div class="container">
+          <p class="eyebrow">Data explorer</p>
+          <h1 id="page-title">Explore the survey responses</h1>
+          <p class="lede">
+            Explore answers from 2,166 respondents surveyed November 26 to 28, 2026. Pick a question, compare groups,
+            or look at the relationship between two answers. Every chart has a table with the same numbers.
+          </p>
+          <p class="head-actions">
+            <a class="btn btn-secondary btn-small" href="https://github.com/rishibommasani/aibenefits/blob/main/data/public/nov_2026/survey_responses_public.csv" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              Download the data<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a class="head-report-link" href="https://github.com/rishibommasani/aibenefits/blob/main/data/public/nov_2026/survey_responses_public_post_processing_report.pdf" target="_blank" rel="noopener">Post-processing report<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section class="explorer" aria-label="Survey data explorer">
+        <div class="container">
+          <noscript>
+            <div class="ex-noscript">
+              <p>
+                The data explorer needs JavaScript to run. Turn JavaScript on and reload the page, or read the
+                <a href="./index.html#figures">figures on the home page</a>.
+              </p>
+            </div>
+          </noscript>
+
+          <p class="ex-noscript" id="ex-error" role="alert" hidden>
+            The data file did not load, so the explorer cannot start. Reload the page to try again.
+          </p>
+
+          <div class="ex-layout">
+          <section class="figure-card ex-result" id="ex-result" aria-labelledby="ex-result-title" hidden>
+            <div class="ex-result-head">
+              <div class="ex-result-titles">
+                <h2 class="figure-title" id="ex-result-title" tabindex="-1"></h2>
+                <p class="figure-sub" id="ex-wording"></p>
+              </div>
+              <fieldset class="segmented ex-views">
+                <legend>View</legend>
+                <div class="segmented-options">
+                  <label><input type="radio" name="view" value="bars" checked />Bars</label>
+                  <label><input type="radio" name="view" value="respondents" />Respondents</label>
+                  <label><input type="radio" name="view" value="table" />Table</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="ex-empty" id="ex-empty" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.5 0 2.8.4 3.9 1.1M15.5 15.5l5 5M20.5 15.5l-5 5" />
+              </svg>
+              <h3 id="ex-empty-title"></h3>
+              <p id="ex-empty-text"></p>
+              <div class="ex-empty-actions">
+                <button class="btn btn-primary" type="button" id="ex-empty-clear">Clear filters</button>
+                <button class="btn btn-secondary" type="button" id="ex-empty-pair" hidden>Show the starting pair of answers</button>
+              </div>
+            </div>
+
+            <div class="ex-body" id="ex-body">
+              <div class="ex-toolbar">
+                <div class="field ex-item-field" id="ex-item-field" hidden>
+                  <label for="ex-item" id="ex-item-label">Show dots for</label>
+                  <select id="ex-item" name="item"></select>
+                </div>
+                <ul class="ex-legend" id="ex-legend" role="list" aria-label="Legend"></ul>
+              </div>
+
+              <div class="ex-view" id="view-bars" data-view="bars">
+                <div class="chart-wrap ex-chart-wrap" id="ex-bars-wrap">
+                  <canvas id="ex-bars" role="img" aria-label="Bar chart of the selected question."></canvas>
+                </div>
+                <p class="ex-fallback" id="ex-bars-fallback" hidden></p>
+              </div>
+
+              <div class="ex-view" id="view-respondents" data-view="respondents" hidden>
+                <div class="ex-unit-wrap" id="ex-unit-wrap">
+                  <canvas id="ex-unit" role="img" aria-label="Unit chart of the selected question. Each dot is one respondent."></canvas>
+                </div>
+                <p class="figure-note">Each dot is one respondent who was asked this question. Dots are grouped and sorted, so position within a group has no other meaning.</p>
+              </div>
+
+              <div class="ex-view" id="view-table" data-view="table" hidden>
+                <div class="table-scroll ex-table-scroll" id="ex-table-scroll" tabindex="0" role="region" aria-labelledby="ex-table-caption"></div>
+                <p class="ex-scroll-hint" id="ex-scroll-hint" hidden>Scroll the table sideways to see every column.</p>
+              </div>
+            </div>
+
+            <div class="ex-status">
+              <p class="ex-count" id="ex-status" role="status"></p>
+            </div>
+
+            <ul class="ex-cautions" id="ex-cautions" role="list" aria-label="Notes on this result"></ul>
+
+            <div class="figure-foot ex-foot">
+              <div class="ex-actions">
+                <button class="btn btn-secondary btn-small" type="button" id="ex-copy">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" />
+                  </svg>
+                  Copy link to this view
+                </button>
+                <button class="btn btn-secondary btn-small" type="button" id="ex-download">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+                  </svg>
+                  Download this table<span class="sr-only"> (comma-separated values)</span>
+                </button>
+              </div>
+              <p class="ex-copy-status" id="ex-copy-status" role="status"></p>
+            </div>
+          </section>
+
+          <form class="ex-controls" id="ex-controls" aria-label="Explorer controls" novalidate hidden>
+
+            <div class="rel-ask-block" id="ex-ask-block">
+              <details class="rel-examples">
+                <summary class="rel-examples-label">Try an example question</summary>
+                <div class="rel-chip-list" id="rel-examples"></div>
+              </details>
+              <p class="rel-ask-status" id="rel-ask-status" role="status"></p>
+              <div class="rel-suggestions" id="rel-suggestions" role="group" aria-label="Close matches" hidden></div>
+            </div>
+
+            <fieldset class="segmented ex-mode" id="ex-mode" hidden>
+              <legend>What to explore</legend>
+              <div class="segmented-options">
+                <label><input type="radio" name="mode" value="one" id="ex-mode-one" checked />One question</label>
+                <label><input type="radio" name="mode" value="relate" id="ex-mode-relate" />Relationship between two answers</label>
+              </div>
+            </fieldset>
+
+            <div class="ex-primary" id="ex-one-controls">
+              <div class="field field--question">
+                <label for="ex-question">Question</label>
+                <select id="ex-question" name="question"></select>
+              </div>
+              <div class="field ex-pick-field" id="ex-pick-field" hidden>
+                <label for="ex-pick" id="ex-pick-label">Activity</label>
+                <select id="ex-pick" name="pick"></select>
+              </div>
+              <div class="field field--compare">
+                <label for="ex-compare">Compare by</label>
+                <select id="ex-compare" name="compare"></select>
+              </div>
+            </div>
+
+            <div class="rel-controls" id="rel-controls" hidden>
+              <div class="rel-pickers">
+                <div class="field">
+                  <label for="rel-x">Compare across</label>
+                  <select id="rel-x" name="across"></select>
+                </div>
+                <button class="btn btn-secondary rel-swap" type="button" id="rel-swap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7" />
+                  </svg>
+                  Swap<span class="sr-only"> the two answers</span>
+                </button>
+                <div class="field">
+                  <label for="rel-y">Look at</label>
+                  <select id="rel-y" name="look"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="ex-fold ex-filters" id="ex-filters" role="group" aria-label="Filter respondents">
+              <div class="ex-fold-head">
+                <button class="ex-fold-toggle" type="button" id="ex-filter-toggle" aria-expanded="false" aria-controls="ex-filter-panel">
+                  <span id="ex-filter-toggle-text">Filters: none</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <button class="btn btn-secondary btn-small" type="button" id="ex-clear" hidden>Clear filters</button>
+              </div>
+              <div class="ex-fold-panel" id="ex-filter-panel" hidden>
+                <div class="ex-filter-grid" id="ex-filter-grid"></div>
+              </div>
+            </div>
+
+            <a class="ex-back" id="ex-back" href="#ex-result-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </svg>
+              Back to the chart
+            </a>
+          </form>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="ex-about section--tight" aria-labelledby="about-title">
+        <div class="container">
+          <div class="ex-about-grid">
+            <div>
+              <h2 class="display" id="about-title">About this data</h2>
+            </div>
+            <div class="ex-about-list">
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>Who answered</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  The page covers 2,166 adults in the United States who completed the AI Benefits Index survey between
+                  November 26 and November 28, 2026. They were recruited through an online research panel and chose to take
+                  part, so they are not a random sample of the adult population. Seventeen reported never using a chatbot.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>What was removed</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  The page holds no names, panel identifiers, network addresses, locations, dates, occupations, or written
+                  answers. States are grouped into four regions, and ages, incomes, and education into broad bands. Answers
+                  such as &ldquo;Prefer not to say&rdquo; are treated as not reported.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>Percentages are unweighted</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  Each percentage is a simple share of the respondents in the group shown. No weights have been applied to
+                  make the sample match the adult population, so the figures describe these respondents and may differ from
+                  the figures in the paper.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>Intervals are approximate</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  Each percentage has a 95 percent interval, a Wilson score interval, which depends on the percentage as well
+                  as on the number of respondents and stays between 0 and 100 percent. The respondents are not a random
+                  sample, so treat it as a rough guide to how much a figure could move by chance. Groups with fewer than 50 respondents carry a caution, and groups with fewer than 20
+                  are not shown in the bars or the table.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>Some answers are grouped</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  Ages 65 and older, prices above $30 per month, and use of more than 5 hours a week each combine several
+                  answer options. Race and ethnicity are combined into one variable, in which respondents who said they
+                  are Hispanic or Latino form one group. Chatbots that respondents wrote in appear as &ldquo;Another
+                  chatbot&rdquo;.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>Some questions went to a subset</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  Most questions were asked of respondents who have used a chatbot. Questions about one activity were asked
+                  of respondents who use their most-used chatbot for that activity outside their job. Reasons for preferring
+                  one chatbot, or for using two, were asked of the respondents each applies to.
+                </p>
+              </details>
+              <details class="ex-details ex-about-item">
+                <summary>
+                  <span>How relationships are calculated</span>
+                  <svg class="ex-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p>
+                  Averages in this mode also have 95 percent intervals. The page does not report tests of statistical
+                  significance, because with so many possible pairs of answers some would pass a test by chance alone. It
+                  shows each group's figure and its interval instead. None of these figures shows that one answer
+                  causes the other.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <nav aria-label="Footer">
+            <h2>Links</h2>
+            <ul role="list">
+              <li><a href="./assets/full-paper.pdf" target="_blank" rel="noopener">Paper<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/rishibommasani/aibenefits/blob/main/survey_instruments/nov_2026/questionnaire.pdf" target="_blank" rel="noopener">Survey<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/rishibommasani/aibenefits/blob/main/data/public/nov_2026/survey_responses_public.csv" target="_blank" rel="noopener">Data<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <!-- Add the repository address here when it is available: <a href="...">Code</a> -->
+              <li><span class="footer-text">Code (coming soon)</span></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Authors</h2>
+            <ul class="footer-authors" role="list">
+              <li>Rishi Bommasani</li>
+              <li>Maggie Wang</li>
+              <li>Francesco Spizzuoco</li>
+              <li>Zak Rogoff</li>
+              <li>Rhea Bergman</li>
+              <li>Vaishnavi Kumbala</li>
+              <li>Victor Y. Wu</li>
+              <li>Tina Behzad</li>
+              <li>Ned Cooper</li>
+              <li>David Nguyen</li>
+              <li>Avinash Collis</li>
+            </ul>
+          </div>
+          <div id="contact">
+            <h2>Contact</h2>
+            <ul role="list">
+              <li>nlprishi@stanford.edu</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base"><p>This site counts page visits with Cloudflare Web Analytics, which does not use cookies.</p></div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" defer></script>
+    <script src="./site.js?v=18" defer></script>
+    <script src="./network.js?v=25" defer></script>
+    <script src="./survey-microdata.js?v=17" defer></script>
+    <script src="./relate-stats.js?v=18" defer></script>
+    <script src="./relate.js?v=22" defer></script>
+    <script src="./explorer.js?v=33" defer></script>
+  </body>
+</html>
