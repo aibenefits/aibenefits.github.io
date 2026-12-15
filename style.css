@@ -4112,3 +4112,31 @@ h2.display {
     background: CanvasText;
   }
 }
+
+/* Evidence summary graphic beside the introduction on the evidence page (desktop only) */
+.es-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.es-side { display: none; }
+@media (min-width: 62rem) {
+  .es-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-10); align-items: start; }
+  .es-side { display: block; }
+}
+.es-box { background: #fff; color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: 12px; padding: clamp(1rem, 2vw, 1.75rem); }
+.es-title { font-size: var(--text-lg); margin: 0 0 var(--space-2); color: var(--color-ink); }
+.es-sub { margin: 0 0 var(--space-5); color: var(--color-text-muted); font-size: 14px; max-width: 62ch; }
+.es-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-4); }
+.es-tile { border: 1px solid var(--color-border-strong); border-radius: 8px; padding: var(--space-4); background: #fff; }
+.es-tile-title { font-size: var(--text-sm); margin: 0 0 var(--space-3); color: var(--color-ink); }
+.es-big { font-size: 3rem; line-height: 1; font-weight: 800; color: var(--color-ink); margin: 0 0 var(--space-2); }
+.es-note { font-size: 14px; margin: 0; color: var(--color-text-muted); }
+.es-note-year { margin-top: var(--space-2); }
+.es-hrow { display: grid; grid-template-columns: 1fr 2rem; gap: 2px 8px; align-items: center; margin-block: 10px; font-size: 14px; }
+.es-hlabel { grid-column: 1 / -1; }
+.es-hbar { grid-column: 1; height: 20px; background: #eef4fa; border-radius: 3px; border: 1px solid #5a6672; display: block; overflow: hidden; }
+.es-hfill { display: block; height: 100%; border-right: 1.5px solid #0b3e6e; }
+.es-hnum { font-weight: 700; text-align: right; }
+.es-cols { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+.es-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; font-size: 14px; }
+.es-colbar { width: 100%; background: #0b3e6e; border-radius: 3px 3px 0 0; display: block; }
+.es-colnum { font-weight: 700; }
+.es-collabel { margin-top: 4px; }
+@media (min-width: 62rem) and (max-width: 74.99rem) { .es-tile:nth-child(n+3) { grid-column: 1 / -1; } }
