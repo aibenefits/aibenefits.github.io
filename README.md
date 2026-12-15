@@ -1,13 +1,11 @@
 # AI Benefits Index
 
-Live site: **https://aibenefits.github.io**
+Live site: https://aibenefits.stanford.edu, which redirects to https://aibenefits.github.io
 
-This repository hosts the published static files for the AI Benefits Index website via GitHub Pages.
+This repository holds the published files of the AI Benefits Index website, which GitHub Pages serves from the root of the `main` branch.
 
-## Contributing & Development
+## Making changes
 
-⚠️ **Do not edit files or open pull requests directly in this repository.**
+Do not edit files or open pull requests here. The site is developed in a separate private repository. A publishing workflow there makes this repository match it exactly, so changes made here are overwritten the next time the site is published. This README is the only file that publishing leaves alone.
 
-This repository is an automated publishing mirror. Active development, staging, and tooling live in a separate private repository, and any direct changes made here will be overwritten on the next publish.
-
-If you are a collaborator looking to contribute, please contact the repository maintainer for access to the private development repository.
+If you have a correction or suggestion, open an issue in this repository. If a file here was changed directly and the change should be kept, it has to be copied into the development repository before the next publish. That repository's README explains how.
