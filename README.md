@@ -6,6 +6,8 @@ This repository holds the published files of the AI Benefits Index website, whic
 
 ## Making changes
 
-Do not edit files or open pull requests here. The site is developed in a separate private repository. A publishing workflow there makes this repository match it exactly, so changes made here are overwritten the next time the site is published. This README is the only file that publishing leaves alone.
+Do not edit files or open pull requests here. Edit the site in the private development repository, [ZakRogoff/ai-benefits-index-site](https://github.com/ZakRogoff/ai-benefits-index-site), which opens only for people who have access to it. Its README explains how to edit, check and publish.
 
-If you have a correction or suggestion, open an issue in this repository. If a file here was changed directly and the change should be kept, it has to be copied into the development repository before the next publish. That repository's README explains how.
+Publishing makes this repository match the site folder of the development repository exactly, so changes made here are overwritten the next time the site is published. This README is the only file that publishing leaves alone. If a file here was changed directly and the change should be kept, copy it into the development repository before the next publish. The development repository's README explains how.
+
+If you have a correction or suggestion, open an issue in this repository.
