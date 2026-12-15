@@ -8,14 +8,12 @@
   var COL = { Impact: '#0b3e6e', Adoption: '#8a4a91', Capability: '#9cf2f2' };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function count(fn) { var m = {}; A.forEach(function (a) { [].concat(fn(a)).forEach(function (k) { m[k] = (m[k] || 0) + 1; }); }); return m; }
-  function head(title, sub) { var h = el('div', 'es-head'); h.appendChild(el('h2', 'es-title', title)); h.appendChild(el('p', 'es-sub', sub)); return h; }
 
   function C_tiles(box) {
     var dev = count(function (a) { return a.developer; }), ag = count(function (a) { return a.aggregation; });
     var yr = count(function (a) { return a.year == null ? 'Undated' : String(a.year); });
-    box.appendChild(head('The evidence at a glance', A.length + ' sources collected by the AI Benefits Index team.'));
     var grid = el('div', 'es-tiles');
-    function tile(title) { var t = el('div', 'es-tile'); t.appendChild(el('h3', 'es-tile-title', title)); grid.appendChild(t); return t; }
+    function tile(title) { var t = el('div', 'es-tile'); t.appendChild(el('h2', 'es-tile-title', title)); grid.appendChild(t); return t; }
     var t0 = tile('Sources'); t0.appendChild(el('p', 'es-big', String(A.length))); t0.appendChild(el('p', 'es-note', (ag['Synthesis'] || 0) + ' combine several studies; ' + (ag['Single Study'] || 0) + ' are single studies.'));
     var SVGNS = 'http://www.w3.org/2000/svg';
     function pie(t, parts, label) {
@@ -53,8 +51,7 @@
 
   var box = el('div', 'es-box');
   C_tiles(box);
-  var h = box.querySelector('.es-title'); if (h) h.id = 'es-title-h';
-  box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', 'es-title-h');
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Summary of the ' + A.length + ' sources');
   var cont = document.querySelector('.page-head > .container');
   var grid = el('div', 'es-grid'), text = el('div', 'es-text');
   while (cont.firstChild) text.appendChild(cont.firstChild);
