@@ -267,10 +267,10 @@
     add({ id: 'personal-use', group: 'purposes', label: 'Use of the most-used chatbot outside work', by: 'use of the most-used chatbot outside work', type: 'ordinal', ascending: false, levels: V.personal_use.levels, values: one('personal_use'), base: USERS, scope: 'most',
       more: 'more frequent use of the most-used chatbot outside work', less: 'less frequent use of the most-used chatbot outside work', palette: 'ramp',
       synonyms: ['personal use', 'outside work', 'outside their job', 'use outside work', 'non work use', 'outside of work', 'personal life', 'private use', 'use outside their job'] });
-    add({ id: 'use-count', group: 'purposes', label: 'Number of use cases', by: 'the number of things they use their most-used chatbot for outside work', type: 'count', noun: 'number of use cases', base: USERS, scope: 'most', family: 'use', role: 'count',
-      values: countOf(raw.uses.slice(0, 11), isOne), bins: bins([['0', 0, 0], ['1', 1, 1], ['2', 2, 2], ['3', 3, 3], ['4', 4, 4], ['5 to 6', 5, 6], ['7 or more', 7, 11]]),
-      more: 'using the most-used chatbot for more purposes', less: 'using the most-used chatbot for fewer purposes',
-      synonyms: ['number of use cases', 'use cases', 'number of uses', 'number of purposes', 'purposes', 'how many things they use it for', 'range of uses', 'variety of uses', 'number of activities', 'activities', 'breadth of use', 'how many activities', 'use case'] });
+    add({ id: 'use-count', group: 'purposes', label: 'Number of household activity categories', by: 'the number of the ten household activity categories they use their most-used chatbot for', type: 'count', noun: 'number of household activity categories', base: USERS, scope: 'most', family: 'use', role: 'count',
+      values: countOf(raw.uses.slice(0, 10), isOne), bins: bins([['0', 0, 0], ['1', 1, 1], ['2', 2, 2], ['3', 3, 3], ['4', 4, 4], ['5 to 6', 5, 6], ['7 or more', 7, 10]]),
+      more: 'using the most-used chatbot in more household activity categories', less: 'using the most-used chatbot in fewer household activity categories',
+      synonyms: ['number of household activity categories', 'household activity categories', 'number of categories', 'breadth', 'number of use cases', 'use cases', 'number of uses', 'number of purposes', 'purposes', 'how many things they use it for', 'range of uses', 'variety of uses', 'number of activities', 'activities', 'breadth of use', 'how many activities', 'use case'] });
     var USE_WORDS = [
       ['schoolwork', 'studying', 'self directed learning', 'learning', 'homework', 'school work', 'study'],
       ['physical health', 'health questions', 'medical', 'health', 'fitness', 'medical advice', 'medical questions'],

@@ -276,8 +276,9 @@
                 </summary>
                 <p>
                   The page covers 2,166 adults in the United States who completed the AI Benefits Index survey between
-                  November 26 and November 28, 2026. They were recruited through an online research panel and chose to take
-                  part, so they are not a random sample of the adult population. Seventeen reported never using a chatbot.
+                  November 26 and November 28, 2026. They were recruited on Prolific to match adults in the United States by
+                  age, gender, and race, and chose to take part, so they are not a probability sample of the adult
+                  population. Seventeen reported never using a chatbot.
                 </p>
               </details>
               <details class="ex-details ex-about-item">
@@ -302,8 +303,10 @@
                 </summary>
                 <p>
                   Each percentage is a simple share of the respondents in the group shown. No weights have been applied to
-                  make the sample match the adult population, so the figures describe these respondents and may differ from
-                  the figures in the paper.
+                  make the sample match the adult population, and the paper's main figures are unweighted too. Figures here
+                  can still differ from the paper's, because most of the paper's analyses use the 1,853 current chatbot users
+                  who passed the survey's quality checks, while this page includes all 2,166 responses: former users, people who have
+                  never used a chatbot, and responses that did not pass the quality checks.
                 </p>
               </details>
               <details class="ex-details ex-about-item">
@@ -328,10 +331,13 @@
                   </svg>
                 </summary>
                 <p>
-                  Ages 65 and older, prices above $30 per month, and use of more than 5 hours a week each combine several
+                  Ages 65 and older, prices above $30 per month, and use of 5 hours or more a week each combine several
                   answer options. Race and ethnicity are combined into one variable, in which respondents who said they
                   are Hispanic or Latino form one group. Chatbots that respondents wrote in appear as &ldquo;Another
-                  chatbot&rdquo;.
+                  chatbot&rdquo;. As in the paper, when you compare or filter by most-used chatbot, Grok, Meta AI, and
+                  written-in chatbots form one group, &ldquo;Other chatbots&rdquo;, and when you compare or filter by how
+                  often people use chatbots, about once a week, a few times a month, and less than once a month form one
+                  group, &ldquo;About once a week or less&rdquo;.
                 </p>
               </details>
               <details class="ex-details ex-about-item">
@@ -355,10 +361,13 @@
                   </svg>
                 </summary>
                 <p>
-                  Averages in this mode also have 95 percent intervals. The page does not report tests of statistical
-                  significance, because with so many possible pairs of answers some would pass a test by chance alone. It
-                  shows each group's figure and its interval instead. None of these figures shows that one answer
-                  causes the other.
+                  When both answers have a natural order, the page reports a rank (Spearman) correlation with a 95 percent
+                  interval, and says there is no clear relationship when the interval includes zero. When either answer
+                  has no natural order, it reports the strength of association (Cram&eacute;r's V, from 0 to 1) without an
+                  interval. Both are described as little or no relationship below 0.1, weak below 0.3, moderate below 0.5,
+                  and strong from 0.5. Averages and percentages in this mode also have 95 percent intervals. With so many
+                  possible pairs of answers, some will look related by chance alone, and the page does not correct for
+                  this. None of these figures shows that one answer causes the other.
                 </p>
               </details>
             </div>
@@ -410,9 +419,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous" defer></script>
     <script src="./site.js?v=18" defer></script>
     <script src="./network.js?v=25" defer></script>
-    <script src="./survey-microdata.js?v=17" defer></script>
+    <script src="./survey-microdata.js?v=18" defer></script>
     <script src="./relate-stats.js?v=18" defer></script>
-    <script src="./relate.js?v=22" defer></script>
-    <script src="./explorer.js?v=33" defer></script>
+    <script src="./relate.js?v=23" defer></script>
+    <script src="./explorer.js?v=34" defer></script>
   </body>
 </html>

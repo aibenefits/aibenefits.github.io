@@ -51,7 +51,7 @@ window.EVIDENCE_ARTICLES = [
     "domain": "General",
     "evidence": "Impact",
     "aggregation": "Synthesis",
-    "study": "Robust Bayesian meta-analysis, search October 2026)",
+    "study": "Robust Bayesian meta-analysis, search October 2026",
     "outcomes": "Factual misperceptions, misinformation belief, conspiracy belief",
     "involvement": "Independent (included-study coauthors)",
     "url": "https://aitrialsobservatory.org/evidence/belief-accuracy/",

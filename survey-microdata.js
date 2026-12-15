@@ -234,7 +234,7 @@ window.SURVEY_MICRODATA = {
     "30 minutes to 1 hour",
     "1 to 3 hours",
     "3 to 5 hours",
-    "More than 5 hours"
+    "5 hours or more"
    ]
   },
   "most_used": {

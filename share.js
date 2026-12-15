@@ -65,7 +65,7 @@
   ];
 
   /* Bump when the preview images or share pages change, so platforms fetch them again. */
-  const SHARE_VERSION = '11';
+  const SHARE_VERSION = '12';
   const PREFIX = 'AI Benefits Index: ';
 
   /* One dialog, reused for every figure. */

@@ -227,7 +227,9 @@
       neg: span('negative'),
     };
     /* Broader groups used for comparing and filtering. */
-    r.frequency = r.often < 0 ? -1 : r.often <= 1 ? r.often : r.often <= 3 ? 2 : 3;
+    /* Frequency groups follow the paper: once a week or less forms one group. */
+    r.frequency = r.often < 0 ? -1 : r.often <= 2 ? r.often : 3;
+    /* As in the paper, Grok, Meta AI and written-in chatbots form one group. */
     r.chatbot = r.mostUsed < 0 ? -1 : r.mostUsed <= 2 ? r.mostUsed : 3;
     r.pays = r.price < 0 ? -1 : r.price > 0 ? 0 : 1;
     return r;
@@ -249,7 +251,7 @@
       label: 'How often they use chatbots',
       phrase: 'how often they use chatbots',
       all: 'All frequencies',
-      levels: ['Multiple times a day', 'About once a day', 'Weekly', 'Monthly or less'],
+      levels: ['Multiple times a day', 'About once a day', 'A few times a week', 'About once a week or less'],
       missing: neverUsed,
       topic: 'Use of chatbots',
     },
@@ -258,7 +260,7 @@
       label: 'Most-used chatbot',
       phrase: 'most-used chatbot',
       all: 'All chatbots',
-      levels: ['ChatGPT', 'Gemini', 'Claude', 'Another chatbot'],
+      levels: ['ChatGPT', 'Gemini', 'Claude', 'Other chatbots (incl. Grok, Meta AI)'],
       missing: neverUsed,
       topic: 'Use of chatbots',
     },
