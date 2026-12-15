@@ -109,8 +109,9 @@
 
   function open(figure) {
     const title = figure.querySelector('.figure-title').textContent.trim();
-    /* Each figure has a small page in share/ that gives it its own preview image and then opens the figure here. */
-    const url = new URL('share/' + figure.id + '.html?v=' + SHARE_VERSION, window.location.href).href;
+    /* Each figure has a small page in share/ that gives it its own preview image and then opens the figure.
+       Shared links use the Stanford address, which redirects to the live site. */
+    const url = 'https://aibenefits.stanford.edu/share/' + figure.id + '.html?v=' + SHARE_VERSION;
     const imageUrl = new URL('assets/share/' + figure.id + '.png?v=' + SHARE_VERSION, window.location.href).href;
     // The opening chart and the first detailed chart both support finding 1.
     const section = figure.closest('.finding-block');
