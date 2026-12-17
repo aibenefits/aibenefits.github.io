@@ -1,8 +1,8 @@
-# AI Benefits Index
+# AI Benefits Survey
 
 Live site: https://aibenefits.stanford.edu, which redirects to https://aibenefits.github.io
 
-This repository holds the published files of the AI Benefits Index website, which GitHub Pages serves from the root of the `main` branch.
+This repository holds the published files of the AI Benefits Survey website, which GitHub Pages serves from the root of the `main` branch.
 
 ## Making changes
 
