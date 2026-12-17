@@ -1,7 +1,7 @@
-/* AI Benefits Index survey responses for the data explorer, with identifying details removed.
+/* AI Benefits Survey responses for the data explorer, with identifying details removed.
    Built by tools/build_explorer.py from the public survey data file. Do not edit by hand. */
 window.SURVEY_MICRODATA = {
- "note": "Responses to the AI Benefits Index survey with identifying details removed. Unweighted.",
+ "note": "Responses to the AI Benefits Survey with identifying details removed. Unweighted.",
  "total": 2166,
  "recorded": [
   "2026-11-26",

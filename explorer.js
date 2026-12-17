@@ -1858,7 +1858,7 @@
     header.push('Note');
     const lines = [header.map(quote).join(',')];
     model.rows.forEach((row) => {
-      const line = ['AI Benefits Index survey responses, unweighted', res.title, filterText() || 'None', row.label, row.baseText];
+      const line = ['AI Benefits Survey responses, unweighted', res.title, filterText() || 'None', row.label, row.baseText];
       row.cells.forEach((cell) => {
         const hide = row.status === 'suppressed' || cell.status === 'suppressed';
         line.push(hide ? '' : cell.pct.toFixed(1), hide ? '' : cell.count);
@@ -2452,7 +2452,7 @@
       : relRows(rel).map((row) => ({ row: row, level: row, isTotal: row.isTotal, hide: row.hide }));
     rows.forEach((entry) => {
       const level = entry.level;
-      const line = ['AI Benefits Index survey responses, unweighted', rel.title, rel.filters || 'None', level.label, level.n];
+      const line = ['AI Benefits Survey responses, unweighted', rel.title, rel.filters || 'None', level.label, level.n];
       if (rel.kind === 'stacked') {
         rel.y.display.forEach((_, i) => {
           const iv = entry.hide ? null : wilson(level.counts[i], level.n);

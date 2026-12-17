@@ -1,4 +1,4 @@
-/* AI Benefits Index: aggregate answer counts for the mini survey on the home page.
+/* AI Benefits Survey: aggregate answer counts for the mini survey on the home page.
    Built by build_minisurvey_data.py from the survey file and the questionnaire. Do not edit by hand. */
 window.MINI_SURVEY = {
  "note": "Aggregate counts for the mini survey on the home page. Built by build_minisurvey_data.py from the survey file and the questionnaire. Do not edit by hand.",

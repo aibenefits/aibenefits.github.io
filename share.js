@@ -65,8 +65,8 @@
   ];
 
   /* Bump when the preview images or share pages change, so platforms fetch them again. */
-  const SHARE_VERSION = '12';
-  const PREFIX = 'AI Benefits Index: ';
+  const SHARE_VERSION = '13';
+  const PREFIX = 'AI Benefits Survey: ';
 
   /* One dialog, reused for every figure. */
   const heading = el('h2', { id: 'share-title', class: 'share-title', text: 'Share this chart' });
